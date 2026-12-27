@@ -186,6 +186,6 @@ export function settingsView(root) {
     field('Voice caller', 'Reads out each turn and what the next player needs.', segmented('Voice caller', onoff, settings.caller, set('caller')), settings.caller && voicePicker()),
     field('Ask for darts at a double', 'Only when you enter turn totals. Without it, those turns are left out of checkout percentage.', segmented('Ask for darts at a double', onoff, settings.askDoubles, set('askDoubles'))),
     field('Your data', 'The backup holds every player, match and throw. The spreadsheet has one row per turn.',
-      h('div.stack', h('a.button', { href: '/api/export.json', download: '' }, 'Download backup'), h('a.button', { href: '/api/export.csv', download: '' }, 'Download spreadsheet (CSV)'))),
+      h('div.stack', h('a.button', { href: 'api/export.json', download: '' }, 'Download backup'), h('a.button', { href: 'api/export.csv', download: '' }, 'Download spreadsheet (CSV)'))),
     field('Add to your home screen', 'On iPhone or iPad, open this page in Safari, tap Share, then Add to Home Screen. It opens full screen like an app.')));
 }

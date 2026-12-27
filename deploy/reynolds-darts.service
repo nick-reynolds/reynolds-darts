@@ -5,12 +5,13 @@ After=network.target
 [Service]
 User=darts
 WorkingDirectory=/opt/reynolds-darts
-ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning server.js
+ExecStart=/usr/bin/env node --disable-warning=ExperimentalWarning server.js
 Restart=on-failure
 NoNewPrivileges=true
 ProtectSystem=strict
 ProtectHome=true
 PrivateTmp=true
+MemoryMax=250M
 ReadWritePaths=/opt/reynolds-darts/data
 
 [Install]

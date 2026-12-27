@@ -29,7 +29,7 @@ export const on = (name, fn) => { hooks[name] = fn; };
 export async function api(method, path, body) {
   let res;
   try {
-    res = await fetch(`/api/${path}`, {
+    res = await fetch(`api/${path}`, {
       method, body: body && JSON.stringify(body), signal: AbortSignal.timeout(10000),
       headers: { 'X-Device': device, ...(body && { 'Content-Type': 'application/json' }) },
     });

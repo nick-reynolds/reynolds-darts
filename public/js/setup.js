@@ -53,7 +53,7 @@ export async function setupView(root, go) {
   function draw() {
     const top = root.scrollTop, ends = Object.entries(MODES);
     root.replaceChildren(h('div.page.setup',
-      h('header.brand', h('img', { src: '/icons/icon.svg', alt: '', width: 52, height: 52 }), h('h1', 'Reynolds Darts')),
+      h('header.brand', h('img', { src: 'icons/icon.svg', alt: '', width: 52, height: 52 }), h('h1', 'Reynolds Darts')),
       live.length > 0 && h('section.live', live.map((m) => {
         const legs = m.visits ? replay(m).side.map((x) => x.legs) : m.players.map((p) => p.legs);
         return h('button.resume', { type: 'button', onclick: () => go(`game/${m.id}`) },

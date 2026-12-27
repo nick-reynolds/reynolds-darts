@@ -42,7 +42,7 @@ function login() {
       e.preventDefault();
       try { await api('POST', 'login', { passcode: input.value }); box.remove(); flush(); show(); } catch (x) { toast(x.message); input.select(); }
     },
-  }, h('img', { src: '/icons/icon.svg', alt: '', width: 72, height: 72 }), h('h1', 'Reynolds Darts'), input, h('button.primary', { type: 'submit' }, 'Enter')));
+  }, h('img', { src: 'icons/icon.svg', alt: '', width: 72, height: 72 }), h('h1', 'Reynolds Darts'), input, h('button.primary', { type: 'submit' }, 'Enter')));
   box.addEventListener('cancel', (e) => e.preventDefault());
   document.body.append(box);
   box.showModal();
@@ -53,4 +53,4 @@ on('replaced', (id) => { if (location.hash.includes(id)) { toast('This match was
 addEventListener('hashchange', show);
 show();
 flush();
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

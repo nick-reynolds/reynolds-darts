@@ -42,7 +42,7 @@ server, because browsers only allow those features over HTTPS. Both work once it
 These steps assume Ubuntu, a domain pointing at the instance, and ports 80 and 443 open in its security group.
 They have not been run against a real instance yet.
 
-1. Install Node 22.13 or newer (at `/usr/bin/node`) and [Caddy](https://caddyserver.com/docs/install).
+1. Install Node 22.13 or newer and [Caddy](https://caddyserver.com/docs/install).
 2. Copy the project to `/opt/reynolds-darts`, then create the user and data folder:
    ```bash
    sudo useradd --system darts; sudo mkdir -p /opt/reynolds-darts/data; sudo chown darts /opt/reynolds-darts/data
@@ -58,7 +58,13 @@ They have not been run against a real instance yet.
 5. Put your domain in `deploy/Caddyfile`, add it to `/etc/caddy/Caddyfile`, then `sudo systemctl reload caddy`.
 6. Back up every night (`sudo crontab -u darts -e`):
    ```
-   0 4 * * * /usr/bin/node /opt/reynolds-darts/deploy/backup.js
+   0 4 * * * /usr/bin/env node /opt/reynolds-darts/deploy/backup.js
    ```
+
+### Under a path on an existing nginx site
+
+To serve it at an address like `example.com/darts`, skip Caddy. Copy `deploy/nginx-darts.conf` to
+`/etc/nginx/snippets/`, add `include snippets/nginx-darts.conf;` inside the site's HTTPS `server` block, then run
+`sudo nginx -t && sudo systemctl reload nginx`.
 
 To move local data across, stop both servers and copy `data/darts.db` over.
