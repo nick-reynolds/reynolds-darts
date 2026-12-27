@@ -1,0 +1,7 @@
+# Replace with your domain. Caddy fetches and renews the HTTPS certificate itself.
+darts.example.com {
+	encode gzip
+	reverse_proxy 127.0.0.1:3180 {
+		header_up X-Real-IP {remote_host}
+	}
+}
